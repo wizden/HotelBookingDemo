@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BusinessLogic/BusinessLogic.csproj" Id="3e9a0db8-d8b7-4ac3-84b8-c67e1104df95" />
+  <Project Path="HotelBookingApi.Tests/BusinessLogic.Tests.csproj" Id="5f88e025-17fd-40ad-ab0f-905798051bd2" />
+  <Project Path="HotelBookingApi/HotelBookingApi.csproj" />
+</Solution>
