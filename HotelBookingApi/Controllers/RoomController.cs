@@ -8,7 +8,7 @@ namespace HotelBookingApi.Controllers
     [Route("[controller]")]
     public class RoomController(IRoomLogic logic) : Controller
     {
-        [HttpGet(Name = "GetRoomsByHotelId")]
+        [HttpGet("GetRoomsByHotelId")]
         public async Task<IEnumerable<RoomDto>> GetRoomsByHotelId(int hotelId)
         {
             return await logic.GetRoomsByHotelIdAsync(hotelId);

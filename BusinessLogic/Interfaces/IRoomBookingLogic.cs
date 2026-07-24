@@ -6,7 +6,7 @@ namespace BusinessLogic.Interfaces
     {
         public Task<int> BookRoomAsync(RoomBookingDto roomBooking);
 
-        public Task<List<RoomDto>> FindAvailableRoomsBetweenDates(FindRoomRequestDto findRoomRequestDto);
+        public Task<List<RoomDto>> FindAvailableRoomsBetweenDatesAsync(FindRoomRequestDto findRoomRequestDto);
 
         public Task<RoomBookingDto> GetBookingByIdAsync(int bookingId);
     }

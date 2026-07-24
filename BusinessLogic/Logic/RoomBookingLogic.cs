@@ -51,15 +51,11 @@ namespace BusinessLogic.Logic
             return await Task.FromResult(booking.Id);
         }
 
-        public async Task<List<RoomDto>> FindAvailableRoomsBetweenDates(FindRoomRequestDto findRoomRequestDto)
+        public async Task<List<RoomDto>> FindAvailableRoomsBetweenDatesAsync(FindRoomRequestDto findRoomRequestDto)
         {
-            int? hotelId = context.Hotels.Where(h => h.Name.ToUpper() == findRoomRequestDto.HotelName.ToUpper())
-                .FirstOrDefault()?.Id;
-
-            if (hotelId == null)
-            {
-                throw new ArgumentException($"Unable to find hotel by name: {findRoomRequestDto.HotelName}");
-            }
+            int? hotelId = (context.Hotels.Where(h => h.Name.ToUpper() == findRoomRequestDto.HotelName.ToUpper())
+                .FirstOrDefault()?.Id)
+                ?? throw new ArgumentException($"Unable to find hotel by name: {findRoomRequestDto.HotelName}");
 
             var unavailableRoomIds = await context.RoomBookings
                 .Where(rb => rb.Room != null && rb.Room.Hotel != null && rb.Room.Hotel.Id == hotelId
