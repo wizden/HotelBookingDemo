@@ -21,5 +21,11 @@ namespace HotelBookingApi.Controllers
             FindRoomRequestDto findRoomRequestDto = new() { StartDate = startDate, EndDate = endDate, HotelName = hotelName, GuestCount = guestCount, };
             return await logic.FindAvailableRoomsBetweenDates(findRoomRequestDto);
         }
+
+        [HttpGet("GetBookingById")]
+        public async Task<RoomBookingDto> GetBookingById(int bookingId)
+        {
+            return await logic.GetBookingByIdAsync(bookingId);
+        }
     }
 }

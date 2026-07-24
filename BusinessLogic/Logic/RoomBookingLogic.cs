@@ -88,5 +88,19 @@ namespace BusinessLogic.Logic
 
             return retVal;
         }
+
+        public async Task<RoomBookingDto> GetBookingByIdAsync(int bookingId)
+        {
+            RoomBooking roomBooking = await context.RoomBookings.SingleAsync(rb => rb.Id == bookingId);
+            return new RoomBookingDto
+            {
+                AdditionalGuestNames = roomBooking.AdditionalGuestNames,
+                EndDate = roomBooking.EndDate,
+                GuestCount = roomBooking.GuestCount,
+                MainGuestName = roomBooking.MainGuestName,
+                Room = roomBooking.Room.Name ?? string.Empty,
+                StartDate = roomBooking.StartDate,
+            };
+        }
     }
 }
