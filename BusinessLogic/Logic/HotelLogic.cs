@@ -17,5 +17,18 @@ namespace BusinessLogic.Logic
                 Name = h.Name,
             }).ToListAsync();
         }
+
+        public async Task<List<HotelDto>> GetHotelsByNameAsync(string searchTerm)
+        {
+            return await context.Hotels
+                .Where(h => h.Name.ToUpper().Contains(searchTerm.ToUpper()))
+                .Select(h => new HotelDto
+                {
+                    Id = h.Id,
+                    Address = h.Address,
+                    Description = h.Description,
+                    Name = h.Name,
+                }).ToListAsync();
+        }
     }
 }

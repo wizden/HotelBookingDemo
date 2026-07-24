@@ -8,26 +8,24 @@ namespace BusinessLogic.Tests.Shared
     {
         private readonly SqliteConnection _connection;
 
-        public DbContextOptions<HotelContext> Options { get; }
+        public HotelContext Context { get; }
 
         public SqliteFixture()
         {
             _connection = new SqliteConnection("Data Source=:memory:");
             _connection.Open();
 
-            Options = new DbContextOptionsBuilder<HotelContext>()
+            var options = new DbContextOptionsBuilder<HotelContext>()
                 .UseSqlite(_connection)
                 .Options;
 
-            using var context = new HotelContext(Options);
-            context.Database.Migrate();
+            Context = new HotelContext(options);
+            Context.Database.EnsureCreated();
         }
-
-        public HotelContext CreateContext()
-            => new HotelContext(Options);
 
         public void Dispose()
         {
+            Context.Dispose();
             _connection.Dispose();
         }
     }

@@ -1,16 +1,25 @@
 ﻿using BusinessLogic.DTOs;
+using BusinessLogic.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelBookingApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class RoomBookingController : Controller
+    public class RoomBookingController(IRoomBookingLogic logic) : Controller
     {
-        [HttpPost(Name = "CreateRoomBooking")]
-        public IActionResult CreateRoomBooking(RoomBookingDto roomBookingDto)
+        [HttpPost("CreateRoomBooking")]
+        public async Task<string> CreateRoomBooking(RoomBookingDto roomBookingDto)
         {
-            return View();
+            int bookingId = await logic.BookRoomAsync(roomBookingDto);
+            return $"Room successfully booked. Booking id: {bookingId}";
+        }
+
+        [HttpGet("FindRooms")]
+        public async Task<IEnumerable<RoomDto>> GetHotelsByName(DateOnly startDate, DateOnly endDate, string hotelName, short guestCount)
+        {
+            FindRoomRequestDto findRoomRequestDto = new() { StartDate = startDate, EndDate = endDate, HotelName = hotelName, GuestCount = guestCount, };
+            return await logic.FindAvailableRoomsBetweenDates(findRoomRequestDto);
         }
     }
 }

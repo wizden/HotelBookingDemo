@@ -82,6 +82,10 @@ static async Task SeedDBAsync(HotelContext context)
             h2r1, h2r2, h2r3, h2r4, h2r5, h2r6
             );
 
+        RoomBooking rb1 = new() { Id = 1, StartDate = DateOnly.FromDateTime(new DateTime(2026, 08, 15)), EndDate = DateOnly.FromDateTime(new DateTime(2026, 08, 17)), MainGuestName = "Main Guest 1", AdditionalGuestNames = "Additional Guest 1", GuestCount = 1, Room = h1r1 };
+        RoomBooking rb2 = new() { Id = 2, StartDate = DateOnly.FromDateTime(new DateTime(2026, 08, 25)), EndDate = DateOnly.FromDateTime(new DateTime(2026, 08, 30)), MainGuestName = "Main Guest 2", AdditionalGuestNames = "Additional Guest 2", GuestCount = 1, Room = h2r1 };
+        await context.RoomBookings.AddRangeAsync(rb1, rb2);
+
         await context.SaveChangesAsync();
     }
 }
