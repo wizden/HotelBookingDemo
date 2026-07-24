@@ -143,7 +143,7 @@ namespace BusinessLogic.Tests.LogicTests
             {
                 // Arrange
                 var context = db.Context;
-                int searchForGuestCount = 2;
+                short searchForGuestCount = 2;
                 RoomType singleRoomType = new() { RoomTypeName = "Single" };
                 context.RoomTypes.AddRange(singleRoomType);
 
@@ -176,7 +176,13 @@ namespace BusinessLogic.Tests.LogicTests
 
                 // Act
                 var rooms = await cut.FindAvailableRoomsBetweenDates(
-                    DateOnly.FromDateTime(DateTime.Today), DateOnly.FromDateTime(DateTime.Today.AddDays(2)), hotel1.Name, searchForGuestCount);
+                    new FindRoomRequestDto()
+                    {
+                        StartDate = DateOnly.FromDateTime(DateTime.Today),
+                        EndDate = DateOnly.FromDateTime(DateTime.Today.AddDays(2)),
+                        HotelName = hotel1.Name,
+                        GuestCount = searchForGuestCount
+                    });
 
                 // Assert
                 Assert.Equal(2, rooms.Count);
@@ -192,7 +198,7 @@ namespace BusinessLogic.Tests.LogicTests
             {
                 // Arrange
                 var context = db.Context;
-                int searchForGuestCount = 2;
+                short searchForGuestCount = 2;
                 RoomType singleRoomType = new() { RoomTypeName = "Single" };
                 context.RoomTypes.AddRange(singleRoomType);
 
@@ -223,7 +229,13 @@ namespace BusinessLogic.Tests.LogicTests
                 // Act
                 // Assert
                 await Assert.ThrowsAsync<InvalidOperationException>(async () => await cut.FindAvailableRoomsBetweenDates(
-                    DateOnly.FromDateTime(DateTime.Today), DateOnly.FromDateTime(DateTime.Today.AddDays(2)), hotel1.Name, searchForGuestCount));
+                    new FindRoomRequestDto()
+                    {
+                        StartDate = DateOnly.FromDateTime(DateTime.Today),
+                        EndDate = DateOnly.FromDateTime(DateTime.Today.AddDays(2)),
+                        HotelName = hotel1.Name,
+                        GuestCount = searchForGuestCount
+                    }));
             }
         }
 
